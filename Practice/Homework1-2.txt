@@ -1,0 +1,101 @@
+Câu 1:
+- Đối tượng nghiên cứu: vùng bất thường trên ảnh MRI sọ não, các mô hình học sâu như Unet, ResUnet, đặc biệt là SwinUnet.
+- Mục tiêu nghiên cứu: Nghiên cứu giúp tự động phát hiện vùng bất thường của não trên ảnh MRI.  Đề xuất một mô hình có kết quả tốt trong bài toán phát hiện vùng bất thường trên ảnh MRI não.
+
+Câu 2:
+Mô hình Swin-Unet được áp dụng để phát hiện vùng bất thường trên ảnh MRI não. So sánh các mô hình học sâu đã được phát triển trước đó như Unet, ResUnet cũng được thực nghiệm để đánh giá với mô hình SwinUnet.
+
+Việc phát hiện vùng bất thường sẽ được đánh giá thông qua các chỉ số của bài toán phân loại hình ảnh như: Độ chính xác (accuracy), độ nhạy (Sensitivity), độ đặc hiệu (specifity) và độ F1-Score. Đối với phân đoạn vùng bất thường sẽ được đánh giá thông qua các chỉ số Mean Intersection over Union (mIoU), Mean Dice Similarity Coefficient (mDSC), Mean Precision, và Mean Recall.
+
+Mô hình Unet áp dụng để so sánh với mô hình Swin-Unet đề xuất. Trong nghiên cứu này, hàm tối ưu hóa Adam với tỉ lệ học là 5e-4 và epsilon là 1e-5 được sử dụng. Kích thước lô (batch_size) đặt là 32. Mô hình tự dừng lại sau 150 epoch không có sự giảm về val_loss. Hàm mất mát sử dụng để huấn luyện trong nghiên cứu này là hàm tversky_loss.
+
+Mô hình ResUnet bắt đầu với lớp đầu vào có kích thước (256,256,1), sau đó triển khai một loạt các khối mã hóa, mỗi khối bao gồm các lớp tích chập với chuẩn hóa hàng loạt và hàm kích hoạt ReLU.Trong nghiên cứu này, hàm tối ưu hóa Adam với tỉ lệ học là 5e-4 và epsilon là 1e-5 được sử dụng. Kích thước lô (batch_size) đặt là 32. Ở đây mô hình tự dừng lại sau 150 epoch không có sự giảm về val_loss. Hàm mất mát sử dụng để huấn luyện ở đây là hàm tversky_loss.  
+
+Mô hình Swin-Unet được cài đặt trong nghiên cứu này là sự kết hợp giữa cấu trúc của Swin Transformer và kiến trúc mạng Unet.Trong nghiên cứu này sử dụng hàm tối ưu hóa Adam với tỉ lệ học là 5e-5 và epsilon là 1e-5. Kích thước lô (batch_size) đặt là 8. Ở đây mô hình tự dừng lại sau 150 epoch không có sự giảm về val_loss. Hàm mất mát sử dụng để huấn luyện ở đây là hàm tversky_loss.
+
+Cầu 3:
+1. Kết quả nghiên cứu: Kết quả nghiên cứu cho thấy mô hình Swin-Unet có kết quả tốt trong bài toán phát hiện vùng bất thường trên ảnh MRI não..(Mô hình Swin-Unet hiệu quả trong việc xác định vùng bất thường trên ảnh MRI não nhờ có độ chính xác cao và ổn định trong phân loại ảnh có bất thường hay không và sau đó là phân đoạn vùng tổn thương nhưng thời gian huấn luyện cao hơn mô hình Unet và ResUnet lần lượt 3,7 và 4,3 lần.)
+
+2.Tồn tại: Nghiên cứu đã làm rõ được các điểm mạnh cũng như hạn chế của từng mô hình và cung cấp một cái nhìn tổng quát về cách thức mà các mô hình này có thể được tối ưu hóa để được áp dụng trong thực tế vấn đề phát hiện vùng bất thường đối với ảnh y khoa.
+
+3. Hướng phát triển: Việc thu thập thêm nhiều bộ ảnh y tế ở nhiều cơ sở y tế khác để làm dữ liệu huấn luyện trong tương lai kết hợp tối ưu hóa kỹ thuật và tham số trong mô hình để có thể áp dụng chẩn đoán vùng tổn thương trong thực tế cho các bệnh viện chưa có điều kiện có những thiết bị tiên tiến.
+
+Câu 2
+1. Khu vực và thiết kế thí nghiệm
+Địa điểm:
+Thí nghiệm được tiến hành tại Trạm Nghiên cứu Shenton Park, thuộc Đại học Tây Úc, Perth, Úc.
+Diện tích thí nghiệm: 400 m², chia thành 4 ô thí nghiệm, mỗi ô có diện tích 100 m² (10 m × 10 m).
+-Bề mặt xử lý:
+Mỗi ô thí nghiệm được chia thành 4 loại bề mặt đại diện cho các nền đất phục hồi:
+Control (C): Đất cát tự nhiên không can thiệp.
+Textured (T): Đất cát tự nhiên có thêm đá vụn rải rác (2-20 cm).
+Dark (D): Đất cát phủ lớp mỏng (1 cm) từ quặng magnetite.
+High red-ratio (R): Đất cát phủ đất sét đỏ từ khu mỏ ở vùng Midwest, Tây Úc.
+-Xử lý bổ sung:
+Mỗi ô thí nghiệm được chia thành hai khu vực: có xới đất và không xới đất (xới sâu 20 cm).
+
+2. Hạt giống và phương thức gieo hạt
+- Loài hạt giống mục tiêu:
+Lupinus angustifolia (thuộc họ Fabaceae).
+Hạt có kích thước lớn (~1 cm) và màu trắng, dễ phân biệt với cỏ xung quanh.
+- Cỏ không mục tiêu:
+Gồm các loài: Festuca arundinacea và Stenotaphrum secundatum (thuộc họ Poaceae).
+- Phương thức gieo hạt:
+Hạt được phát tán theo 3 mức mật độ:
+Thấp: 15 hạt mục tiêu và 50 hạt cỏ/m².
+Trung bình: 25 hạt mục tiêu và 250 hạt cỏ/m².
+Cao: 50 hạt mục tiêu và 1.000 hạt cỏ/m².
+Tổng cộng 12.000 hạt Lupinus angustifolia được gieo.
+
+3. Dữ liệu hình ảnh UAV và độ cao bay
+-Thiết bị UAV sử dụng: DJI Phantom 4 Pro, trang bị máy ảnh 20 MP (RGB).
+-Các độ cao bay: 5 m, 10 m và 15 m.
+Độ phân giải hình ảnh:
+5 m: 1,02 mm/pixel.
+10 m: 2,63 mm/pixel.
+15 m: 4,04 mm/pixel.
+-Tần suất thu thập dữ liệu:
+Bay thủ công hàng ngày trong suốt 10 tuần.
+Ảnh được ghép thành orthomosaic và xử lý bằng phần mềm Agisoft Photoscan.
+
+4. Phương pháp phân loại và xử lý dữ liệu
+-Kỹ thuật phân loại:
+Phân loại một lần (Single-date): Dựa trên ảnh từ một thời điểm nhất định.
+Phân loại nhiều lớp (Layered): Kết hợp ảnh từ hai thời điểm khác nhau (ngày 25 và ngày 68).
+-Phân tích dữ liệu:
+Dữ liệu được phân thành 24 ô nhỏ (4 bề mặt × 2 cách xới đất × 3 mật độ gieo hạt).
+Kiểm tra thủ công các hạt giống và cây con để xác nhận độ chính xác của phân loại tự động.
+5. Tổng quan số lượng mẫu và dữ liệu
+-Hạt giống:
+2.291 hạt Lupinus được đếm thủ công ở độ cao bay 5 m (khoảng 64% số hạt được gieo).
+2.274 hạt được đếm từ ảnh ở độ cao 10 m (63% số hạt được gieo).
+Ảnh ở độ cao 15 m không đủ độ phân giải để xác định chính xác các hạt.
+-Cây con:
+242 cây con được phát hiện thủ công ở độ cao 5 m (tỷ lệ nảy mầm ~2%).
+217 cây được phát hiện ở độ cao 10 m và 184 cây ở độ cao 15 m.
+
+Câu 3
+1. Hạn chế của bài viết
+Bài viết chỉ ra một số hạn chế trong nghiên cứu và ứng dụng UAV cho giám sát sinh thái có một vài hạn chế sau
+-Giới hạn về độ phân giải hình ảnh:
+Ở độ cao 15 m, hình ảnh không đủ độ phân giải để phân loại chính xác các hạt nhỏ.
+-Phức tạp của nền đất và thảm thực vật:
+Độ chính xác của phân loại tự động giảm trong các khu vực có mặt nền phức tạp.
+-Giới hạn của thiết bị UAV hiện tại:
+UAV thương mại sử dụng trong nghiên cứu có dung lượng pin hạn chế, làm ảnh hưởng đến diện tích vùng bay.
+-Mẫu giới hạn trong nghiên cứu:
+Nghiên cứu chỉ thực hiện trên một loài hạt mục tiêu (Lupinus angustifolia) và trong điều kiện thí nghiệm đơn giản.
+
+2. Đề xuất cải thiện và công việc trong tương lai
+-Cải thiện độ phân giải và cảm biến UAV:
+Sử dụng UAV với cảm biến có độ phân giải cao hơn hoặc tích hợp cảm biến đa phổ và nhiệt để tăng độ chính xác.
+-Mở rộng nghiên cứu ra môi trường thực tế:
+Tiến hành thử nghiệm trên nhiều loại nền đất và nhiều loài thực vật hơn trong các dự án phục hồi sinh thái thực địa.
+-Tích hợp công nghệ học máy (machine learning):
+Phát triển các mô hình học máy để cải thiện quá trình phân loại và giảm tỷ lệ nhận diện sai.
+-Cải thiện khả năng phát hiện vi mô (microsite):
+Tận dụng dữ liệu từ UAV để phân tích vi địa hình và lựa chọn vị trí gieo hạt tối ưu, nhằm tăng khả năng nảy mầm.
+-Tối ưu hóa hoạt động UAV và giám sát đồng thời:
+Nâng cấp thiết bị UAV để tăng thời lượng bay và phạm vi giám sát, giúp cải thiện hiệu quả trong các dự án quy mô lớn.
+
+
